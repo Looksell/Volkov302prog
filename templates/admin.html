@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}VibeShift - Админ-панель{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Админ-панель</h1> {# Добавлен класс page-title #}
+
+    <div class="glass-card mb-4"> {# Используем glass-card #}
+        <h2>Добавить новый трек</h2>
+        <form action="{{ url_for('admin_actions') }}" method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="title" class="form-label">Название трека</label>
+                <input type="text" class="form-control" id="title" name="title" required>
+            </div>
+            <div class="mb-3">
+                <label for="artist" class="form-label">Исполнитель</label>
+                <input type="text" class="form-control" id="artist" name="artist" required>
+            </div>
+            <div class="mb-3">
+                <label for="file" class="form-label">MP3 файл</label>
+                <input type="file" class="form-control" id="file" name="file" accept=".mp3" required>
+            </div>
+            <button type="submit" name="add_song" class="btn btn-primary">Добавить трек</button>
+        </form>
+    </div>
+
+    <div class="glass-card"> {# Используем glass-card #}
+        <h2>Управление треками</h2>
+        {% if songs %}
+            <table class="table"> {# Класс table уже стилизуется в CSS #}
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Исполнитель</th>
+                        <th>Файл</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for song in songs %}
+                        <tr>
+                            <td>{{ song[0] }}</td> {# id #}
+                            <td>{{ song[1] }}</td> {# title #}
+                            <td>{{ song[2] }}</td> {# artist #}
+                            <td>{{ song[3] }}</td> {# filename #}
+                            <td>
+                                <form action="{{ url_for('admin_actions') }}" method="POST" style="display:inline;">
+                                    <input type="hidden" name="song_id" value="{{ song[0] }}">
+                                    <button type="submit" name="delete_song" class="btn btn-danger btn-sm">Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Нет загруженных треков.</p>
+        {% endif %}
+    </div>
+{% endblock %}

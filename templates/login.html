@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}VibeShift - Вход{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Вход</h1> {# Добавлен класс page-title #}
+    
+    <form method="POST"> {# Стили формы применяются к тегу form #}
+        <div class="mb-3">
+            <label for="username" class="form-label">Имя пользователя</label>
+            <input type="text" class="form-control" id="username" name="username" required>
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Пароль</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Войти</button>
+        <p class="mt-3 text-center" style="color: var(--text-secondary);">Ещё нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a></p>
+    </form>
+{% endblock %}

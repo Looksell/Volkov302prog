@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}VibeShift - Главная{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Ваша Музыкальная Вселенная</h1> {# Добавлен класс page-title #}
+
+    {# Форма поиска #}
+    <form class="search-form" action="{{ url_for('index') }}" method="GET">
+        <input type="text" name="search" placeholder="Поиск по названию или исполнителю..." value="{{ search_query or '' }}">
+        <button type="submit">Найти</button>
+    </form>
+
+    <div class="song-list">
+        {% if songs %}
+            {% for song in songs %}
+                <div class="glass-card song-item"> {# Используем glass-card и song-item #}
+                    <h3>{{ song[1] }}</h3> {# song[1] это title #}
+                    <p>Исполнитель: {{ song[2] }}</p> {# song[2] это artist #}
+                    <audio controls>
+                        <source src="{{ url_for('uploaded_file', filename=song[3]) }}" type="audio/mpeg">
+                        Ваш браузер не поддерживает элемент аудио.
+                    </audio>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Нет доступных треков. {% if current_user.is_admin %}<a href="{{ url_for('admin_panel') }}">Добавьте их в админ-панели</a>.{% endif %}</p>
+        {% endif %}
+    </div>
+{% endblock %}
